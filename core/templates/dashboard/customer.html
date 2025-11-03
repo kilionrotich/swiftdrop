@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+  {% if qr_code_url %}
+    <div style="margin-bottom: 2rem; text-align: center;">
+      <h3>Delivery QR Code</h3>
+      <img src="{{ qr_code_url }}" alt="Customer QR" style="width: 200px; height: 200px;">
+      <p>Show this to the rider for delivery confirmation.</p>
+    </div>
+  {% endif %}
+
+  {% if recent_orders %}
+    <ul>
+      {% for order in recent_orders %}
+        <li style="margin-bottom: 2rem;">
+          <strong>{{ order.product.name }} x{{ order.quantity }}</strong><br>
+          Status: <strong>{{ order.status }}</strong>
+
+          <!-- ✅ Progress Bar -->
+          <div style="margin-top: 0.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span>🛒</span>
+              <span>🏪</span>
+              <span>🛵</span>
+              <span>📦</span>
+            </div>
+            <div style="height: 8px; background-color: #ddd; border-radius: 4px; margin-top: 0.5rem; position: relative;">
+              <div style="
+                height: 100%;
+                background-color: #1b5e20;
+                border-radius: 4px;
+                width: 
+                  {% if order.status == 'placed' %}25%
+                  {% elif order.status == 'accepted' %}50%
+                  {% elif order.status == 'in_transit' %}75%
+                  {% elif order.status == 'delivered' %}100%
+                  {% else %}0%
+                  {% endif %};
+                transition: width 0.5s ease;
+              "></div>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No recent orders found.</p>
+  {% endif %}
+{% endblock %}

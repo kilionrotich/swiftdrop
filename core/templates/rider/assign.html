@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2 style="text-align: center;">📦 Available Orders for Assignment</h2>
+
+  {% if orders %}
+    <form method="POST">
+      {% csrf_token %}
+      <ul style="list-style: none; padding: 0;">
+        {% for order in orders %}
+          <li style="background: #f9f9f9; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <strong>Order #{{ order.id }}</strong><br>
+            Product: {{ order.product.name }}<br>
+            Quantity: {{ order.quantity }}<br>
+            Customer: {{ order.customer.username }}<br>
+            Status: {{ order.status }}<br><br>
+            <button type="submit" name="order_id" value="{{ order.id }}" class="btn">Assign to Me</button>
+          </li>
+        {% endfor %}
+      </ul>
+    </form>
+  {% else %}
+    <p style="text-align: center;">No available orders at the moment. 🚫</p>
+  {% endif %}
+{% endblock %}

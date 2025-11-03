@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="theme-container" style="max-width: 800px; margin: auto; padding: 2rem; background-color: #e8f5e9; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.05); color: #222;">
+
+  <h2 style="text-align: center; color: #1b5e20;">📦 Your Orders</h2>
+
+  {% if orders %}
+    <ul style="list-style: none; padding: 0;">
+      {% for order in orders %}
+        <li style="background-color: #ffffff; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+          <strong>Order #{{ order.id }}</strong><br>
+          Product: {{ order.product.name }}<br>
+          Status: <span style="color: #2980b9;">{{ order.status }}</span><br>
+
+          {% with order.delivery_set.first as delivery %}
+            {% if delivery %}
+              Delivery Status: <span style="color: #27ae60;">{{ delivery.status }}</span><br>
+              Rider: {{ delivery.rider.user.username }}
+            {% else %}
+              <span style="color: #e67e22;">Delivery not yet assigned.</span>
+            {% endif %}
+          {% endwith %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="text-align: center; color: #7f8c8d;">You have no orders at the moment.</p>
+  {% endif %}
+
+</div>
+{% endblock %}

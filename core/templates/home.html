@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-content">
+
+  <h2 style="text-align: center; color: #1b5e20;">🏠 Featured Vendors</h2>
+
+  <section class="featured" style="margin-top: 2rem;">
+    <div class="card-grid" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+      <div class="card" style="flex: 1; min-width: 250px; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h3 style="color: #2c3e50;">Mama’s Kitchen</h3>
+        <p>Fast delivery, local meals</p>
+      </div>
+      <div class="card" style="flex: 1; min-width: 250px; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h3 style="color: #2c3e50;">GreenGrocer</h3>
+        <p>Fresh produce daily</p>
+      </div>
+      <div class="card" style="flex: 1; min-width: 250px; background-color: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+        <h3 style="color: #2c3e50;">Swift Electronics</h3>
+        <p>Gadgets delivered in minutes</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

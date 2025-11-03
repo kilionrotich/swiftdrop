@@ -1,0 +1,246 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header input[type="text"] {
+    padding: 0.5rem;
+    border-radius: 4px;
+    border: none;
+    width: 250px;
+}
+
+nav a {
+    margin-left: 1rem;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ✅ Hero section container: holds the scrolling track and overlay */
+.hero-section {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    background-color: #d6ddd9;
+    /* fallback background color */
+}
+
+/* ✅ Scrolling track: contains multiple images side-by-side */
+.hero-track {
+    display: flex;
+    width: max-content;
+    /* allows images to stretch beyond container */
+    height: 100%;
+
+    /* ⏱ Animation control: change '60s' to adjust scroll speed
+     - Lower value = faster scroll (e.g. 30s)
+     - Higher value = slower scroll (e.g. 90s)
+  */
+    animation: scrollHero 100s linear infinite;
+}
+
+/* ✅ Individual image styling: keeps each image full height and prevents shrinking */
+.hero-img {
+    height: 100%;
+    width: auto;
+    flex-shrink: 0;
+    /* ensures images don’t compress */
+}
+
+/* ✅ Keyframes for horizontal scroll loop */
+@keyframes scrollHero {
+    0% {
+        transform: translateX(0);
+    }
+
+    /* start at original position */
+    100% {
+        transform: translateX(-50%);
+    }
+
+    /* scroll left by half the track width */
+    /* Adjust -50% based on how many images you use */
+}
+
+/* ✅ Overlay text styling: stays centered and readable above the scrolling images */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    color: rgb(10, 0, 0);
+    text-align: center;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.featured {
+    padding: 2rem;
+}
+
+.card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header input[type="text"] {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    nav a {
+        display: block;
+        margin: 0.5rem 0;
+    }
+
+    .card {
+        padding: 1rem;
+    }
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #ffffff;
+    color: #4CAF50;
+    font-weight: bold;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #e0e0e0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.page-content {
+    background: linear-gradient(to bottom right, #001f3f, #a8f0c6);
+    /* navy to light green */
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    color: white;
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.form-errors {
+    background-color: #ffdddd;
+    border-left: 6px solid #ff4d4d;
+    color: #800000;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.form-errors ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.form-errors li {
+    margin-bottom: 0.5rem;
+}
+
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: linear-gradient(to bottom right, #001f3f, #05ce05);
+    /* navy to deep green */
+    color: white;
+}
+
+.page-content {
+    background: linear-gradient(to bottom right, #405add, #10c75c);
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    color: white;
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.page-content {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 30px rgba(0, 255, 128, 0.1);
+}
+
+.btn {
+    display: inline-block;
+    background-color: #001f3f;
+    color: #a8f0c6;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background-color: #003366;
+}
+
+.btn {
+    background-color: #001f3f;
+    color: #a8f0c6;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #003366;
+}
+
+.page-content {
+    max-width: 900px;
+    margin: auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+    color: #222;
+}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ user.username }}'s Delivery Metrics</h2>
+
+<ul>
+    <li>Total Deliveries: {{ metrics.total }}</li>
+    <li>Accepted: {{ metrics.accepted }}</li>
+    <li>In Transit: {{ metrics.in_transit }}</li>
+    <li>Delivered: {{ metrics.delivered }}</li>
+</ul>
+
+<p><a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a></p>
+{% endblock %}

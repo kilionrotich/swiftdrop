@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="page-content">
+
+  <h2 style="text-align: center; color: #1b5e20;">🏪 Shop Dashboard</h2>
+
+  <!-- ✅ QR Code Section -->
+  <div style="display: flex; justify-content: space-around; margin-top: 2rem; flex-wrap: wrap;">
+    <div style="text-align: center;">
+      <h4>Shop QR Code</h4>
+      <img src="{{ shop_qr_url }}" alt="Shop QR" style="max-width: 200px; border: 1px solid #ccc; border-radius: 8px;">
+    </div>
+    <div style="text-align: center;">
+      <h4>Customer QR Code</h4>
+      <img src="{{ customer_qr_url }}" alt="Customer QR" style="max-width: 200px; border: 1px solid #ccc; border-radius: 8px;">
+    </div>
+  </div>
+
+  <!-- ✅ Metrics Section -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
+    <div style="flex: 1; min-width: 250px; background: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+      <h4>📝 Pending Orders</h4>
+      <p>{{ pending_count }}</p>
+    </div>
+    <div style="flex: 1; min-width: 250px; background: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+      <h4>✅ Accepted Orders</h4>
+      <p>{{ accepted_count }}</p>
+    </div>
+    <div style="flex: 1; min-width: 250px; background: #ffffff; padding: 1rem; border-radius: 8px; border: 1px solid #ddd;">
+      <h4>❌ Rejected Orders</h4>
+      <p>{{ rejected_count }}</p>
+    </div>
+  </div>
+
+  <!-- ✅ Navigation Buttons -->
+  <div style="margin-top: 2rem;">
+    <a href="{% url 'shop_order_approval' %}" class="btn" style="background-color: #3498db; color: white; padding: 0.5rem 1rem; border-radius: 4px;">Review Pending Orders</a>
+    <a href="{% url 'shop_tracking' %}" class="btn" style="background-color: #2ecc71; color: white; padding: 0.5rem 1rem; border-radius: 4px; margin-left: 1rem;">Track Deliveries</a>
+  </div>
+
+  <!-- ✅ Recent Orders Table -->
+  <div style="margin-top: 3rem;">
+    <h3 style="color: #2c3e50;">📋 Recent Orders</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+      <thead>
+        <tr style="background-color: #ecf0f1;">
+          <th style="padding: 0.5rem; text-align: left;">Order</th>
+          <th style="padding: 0.5rem; text-align: left;">Product</th>
+          <th style="padding: 0.5rem; text-align: left;">Customer</th>
+          <th style="padding: 0.5rem; text-align: left;">Status</th>
+          <th style="padding: 0.5rem; text-align: left;">Rider</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in recent_orders %}
+          <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 0.5rem;">#{{ order.id }}</td>
+            <td style="padding: 0.5rem;">{{ order.product.name }}</td>
+            <td style="padding: 0.5rem;">{{ order.customer.username }}</td>
+            <td style="padding: 0.5rem;">{{ order.status }}</td>
+            <td style="padding: 0.5rem;">
+              {% with order.delivery_set.first as delivery %}
+                {% if delivery %}
+                  {{ delivery.rider.user.username }}
+                {% else %}
+                  —
+                {% endif %}
+              {% endwith %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ✅ Floating QR Button + Modal + Toast + Sound -->
+  {% if qr_code_url %}
+    <button id="qrToggleBtn" style="position: fixed; bottom: 20px; right: 20px; background-color: #1b5e20; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); cursor: pointer; z-index: 1000;">📷</button>
+
+    <div id="qrModal" style="display: none; position: fixed; bottom: 90px; right: 20px; background-color: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1001; text-align: center;">
+      <h4>Scan This QR</h4>
+      <img src="{{ qr_code_url }}" alt="QR Code" style="max-width: 200px;">
+    </div>
+
+    <div id="scanToast" class="toast-shop" style="display: none; position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); color: white; padding: 0.75rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1002; font-weight: bold; text-align: center;">
+      🏪 QR Scan Triggered
+    </div>
+
+    <audio id="scanSound" src="{% static 'sounds/ding.mp3' %}" preload="auto"></audio>
+
+    <script>
+      const qrBtn = document.getElementById('qrToggleBtn');
+      const qrModal = document.getElementById('qrModal');
+      const scanToast = document.getElementById('scanToast');
+      const scanSound = document.getElementById('scanSound');
+      let hideTimeout;
+
+      qrBtn.classList.add('qr-glow', 'qr-pulse');
+
+      qrBtn.addEventListener('click', () => {
+        qrModal.style.display = 'block';
+        scanSound.play();
+        scanToast.style.display = 'block';
+        setTimeout(() => {
+          scanToast.style.display = 'none';
+        }, 4000);
+
+        clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => {
+          qrModal.style.display = 'none';
+        }, 60000);
+      });
+    </script>
+  {% endif %}
+
+</div>
+{% endblock %}

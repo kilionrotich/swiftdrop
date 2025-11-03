@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SwiftDrop</title>
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/">🏠 Home</a>
+            {% if user.is_authenticated %}
+                <a href="/dashboard/">Dashboard</a>
+                <a href="/logout/">Logout</a>
+            {% else %}
+                <a href="/login/">Login</a>
+                <a href="/signup/">Sign Up</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <!-- ✅ Global hero section with animated image loop -->
+    <section class="hero-section">
+        <div class="hero-track">
+            <img src="{% static 'images/hero.jpg' %}" alt="SwiftDrop Rider" class="hero-img">
+            <img src="{% static 'images/hero.jpg' %}" alt="SwiftDrop Rider" class="hero-img">
+            <img src="{% static 'images/hero.jpg' %}" alt="SwiftDrop Rider" class="hero-img">
+            <img src="{% static 'images/hero.jpg' %}" alt="SwiftDrop Rider" class="hero-img">
+        </div>
+        <div class="hero-overlay">
+            <h1>Welcome to SwiftDrop</h1>
+            <p>Your smart delivery platform for customers, shop owners, and riders.</p>
+        </div>
+    </section>
+
+    <!-- ✅ Main content area with navy/light green theme -->
+    <main>
+        <div class="page-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; {{ now|date:"Y" }} SwiftDrop. All rights reserved.</p>
+    </footer>
+
+    <!-- ✅ Floating QR Button + Modal + Toast + Sound -->
+    {% if qr_code_url %}
+      <button id="qrToggleBtn" style="position: fixed; bottom: 20px; right: 20px; background-color: #1b5e20; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 24px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); cursor: pointer; z-index: 1000;">📷</button>
+
+      <div id="qrModal" style="display: none; position: fixed; bottom: 90px; right: 20px; background-color: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1001; text-align: center;">
+        <h4>Scan This QR</h4>
+        <img src="{{ qr_code_url }}" alt="QR Code" style="max-width: 200px;">
+      </div>
+
+      <div id="scanToast" style="display: none; position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background-color: #1b5e20; color: white; padding: 0.75rem 1.5rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1002; font-weight: bold; text-align: center;">
+        ✅ QR Scan Triggered
+      </div>
+
+      <audio id="scanSound" src="{% static 'sounds/ding.mp3' %}" preload="auto"></audio>
+
+      <script>
+        const qrBtn = document.getElementById('qrToggleBtn');
+        const qrModal = document.getElementById('qrModal');
+        const scanToast = document.getElementById('scanToast');
+        const scanSound = document.getElementById('scanSound');
+        let hideTimeout;
+
+        qrBtn.addEventListener('click', () => {
+          qrModal.style.display = 'block';
+          clearTimeout(hideTimeout);
+          hideTimeout = setTimeout(() => {
+            qrModal.style.display = 'none';
+          }, 60000);
+
+          scanSound.play();
+          scanToast.style.display = 'block';
+          setTimeout(() => {
+            scanToast.style.display = 'none';
+          }, 4000);
+        });
+      </script>
+    {% endif %}
+</body>
+</html> 

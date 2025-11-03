@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>📦 Your Orders</h2>
+<ul>
+  {% for order in orders %}
+    <li>
+      Order #{{ order.id }} — {{ order.product.name }}<br>
+      Status: {{ order.status }}<br>
+      {% if order.delivery %}
+        Delivery Status: {{ order.delivery.status }}<br>
+        Rider: {{ order.delivery.rider.user.username }}
+      {% else %}
+        Delivery not yet assigned.
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

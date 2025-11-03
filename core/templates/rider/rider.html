@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Welcome, {{ user.username }} (Rider)</h2>
+<p>See your delivery assignments and update statuses.</p>
+<p><a href="{% url 'rider_metrics' %}">📊 View My Metrics</a></p>
+<p><a href="{% url 'rider_assign' %}">📦 Claim a Delivery</a></p>
+<p><a href="{% url 'rider_history' %}">📜 View Delivery History</a></p>
+
+<h3>Your Deliveries</h3>
+<ul>
+    {% for order in deliveries %}
+        <li>
+            <strong>{{ order.product.name }}</strong> for <em>{{ order.customer.username }}</em> –
+            <span>Status: <strong>{{ order.status|title }}</strong></span>
+
+            {% if order.status == 'accepted' or order.status == 'in_transit' %}
+                <form method="post" action="{% url 'update_order_status' order.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <label for="status-select-{{ order.id }}">Update Status:</label>
+                    <select name="status" id="status-select-{{ order.id }}">
+                        {% if order.status == 'accepted' %}
+                            <option value="in_transit">Mark In Transit</option>
+                        {% elif order.status == 'in_transit' %}
+                            <option value="delivered">Mark Delivered</option>
+                        {% endif %}
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            {% endif %}
+
+            {% if order.delivered_at %}
+    <p>Delivered at: {{ order.delivered_at|date:"M d, Y H:i" }}</p>
+{% endif %}
+
+            {% if order.status == 'in_transit' %}
+                <p><a href="{% url 'scan_customer_qr' order.payment_token %}">✅ Scan Customer QR</a></p>
+            {% elif order.status == 'accepted' %}
+                <p><a href="{% url 'scan_shop_qr' order.shop_token %}">🏪 Scan Shop QR</a></p>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No assigned deliveries yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

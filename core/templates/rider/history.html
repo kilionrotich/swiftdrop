@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ user.username }}'s Delivery History</h2>
+
+<ul>
+    {% for order in completed_orders %}
+        <li>
+            <strong>{{ order.product.name }}</strong> for <em>{{ order.customer.username }}</em><br>
+            Delivered on: {{ order.delivered_at|date:"M d, Y H:i" }}
+        </li>
+    {% empty %}
+        <li>No completed deliveries yet.</li>
+    {% endfor %}
+</ul>
+
+<p><a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a></p>
+{% endblock %}
